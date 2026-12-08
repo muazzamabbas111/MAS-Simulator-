@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MAS Simulator</title>
+    <link rel="icon" type="image/png" href="img/favicon.png">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<header>
+  <div class="brand">
+       <h1 class="brand-name"><img src="img/logo.png" alt="" class="brand-logo">MAS Simulator</h1>
+  
+  </div>
+  <nav id="nav">
+        <a href="#home" data-view="home">Home</a>
+        <a href="#calculator" data-view="calculator">Models</a>
+    <a href="#simulator" data-view="simulator">Simulator</a>
+    <a href="#records" data-view="records">Records</a>
+        <a href="#about" data-view="about">About</a>
+  </nav>
+</header>
+
+<main>
+    <!-- ===== VIEW 0: Home ===== -->
+   <!-- ===== VIEW 0: Home ===== -->
+  <div id="view-home" class="view">
+    <section class="hero">
+        
+      <div class="hero-title">MAS Simulator</div>
+      <p class="hero-sub">Queueing Models &amp; Discrete Event Simulation</p>
+      <div class="hero-pill">Course Instructor: <b>Dr. Shaihsta Raees</b></div>
+    </section>
+    <div class="tiles">
+      <a class="tile" href="#calculator">
+        <div class="tile-title">Models</div>
+        <p>Analytical results for M/M/1, M/G/1, G/G/1, M/M/c, M/G/c and G/G/c queueing models.</p>
+      </a>
+      <a class="tile" href="#simulator">
+        <div class="tile-title">Simulator</div>
+        <p>Run the discrete event simulation with Gantt chart, graphs and performance measures.</p>
+      </a>
+      <a class="tile" href="#records">
+        <div class="tile-title">Records</div>
+        <p>Customer-wise results of the last simulation run.</p>
+      </a>
+    </div>
+        <section id="about" class="about">
+      <!-- <h2 class="team-title">About</h2> -->
+     <!-- <p class="hint center">The course, the team and how the software is built</p>  -->
+
+      <section class="card">
+        <h2>About this project</h2>
+        <p>MAS Simulator is a university course project for Modeling and Simulation, Department of Computer Science (UBIT), University of Karachi. It was built under the supervision of Dr. Shaihsta Raees.</p>
+        <p>It calculates six queueing models from the course formulas, runs a discrete event simulation with LCG random numbers, with and without priority, and compares the simulation with the formulas.</p>
+        <div class="facts">
+          <div><span>Course</span><b>Modeling and Simulation</b></div>
+          <div><span>Supervisor</span><b>Dr. Shaihsta Raees</b></div>
+          <div><span>Department</span><b>Computer Science, UBIT</b></div>
+          <div><span>University</span><b>University of Karachi</b></div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Why it is useful</h2>
+        <p>Long queues waste time for customers and money for organisations such as hospitals, banks and offices. MAS Simulator shows how long people wait, how busy each server is, and what changes if a server is added or customers are given priority, without changing anything in a real system.</p>
+        <p>The formulas give long-run averages, and the simulation shows every customer and event, including the Gantt chart. Each step of the working is visible, so students can follow how the numbers are produced.</p>
+      </section>
+
+      <section class="card">
+        <h2>User manual</h2>
+        <ol class="manual">
+          <li><b>Simulator:</b> choose the number of servers, the queue discipline (FCFS, priority non-preemptive or priority preemptive-resume), the number of customers, the arrival and service distributions with their means, and the seeds with LCG a, b and m. Click <b>Run simulation</b>.</li>
+          <li><b>Results:</b> read the performance measures, the Theory vs simulation table (shown without priority), the Gantt chart (striped block = interrupted, dashed outline = resumed) and the four graphs over time.</li>
+          <li><b>Models:</b> choose one of the six models, enter the mean interarrival time, the mean service time, the variances and the number of servers, then click <b>Calculate</b>.</li>
+          <li><b>Records:</b> see the customer-wise table of the last simulation run.</li>
+        </ol>
+        <p class="hint">Tips: rho must be below 1, or the queue grows forever. Use the same time unit, such as minutes, everywhere. The same seeds always give the same results.</p>
+      </section>
+
+      <section class="card">
+        <h2>Group members (2)</h2>
+        <div class="people">
+          <div class="person"><div class="avatar">MA</div><div><b>Muazzam Abbas</b><span>B23110006073</span></div></div>
+          <div class="person"><div class="avatar">MK</div><div><b>Muhammad Abdullah Khan</b><span>B23110006078</span></div></div>
+        </div>
+      </section>
+
+      <div class="about-grid">
+        <section class="card">
+          <h2>What it does</h2>
+          <ul>
+            <li>Six queueing models: M/M/1, M/G/1, G/G/1, M/M/c, M/G/c, G/G/c</li>
+            <li>Exact formulas and approximations, labelled clearly</li>
+            <li>LCG random numbers and discrete event simulation</li>
+            <li>FCFS, non-preemptive and preemptive-resume priority</li>
+            <li>Gantt chart with one lane per server</li>
+            <li>Four graphs against simulation time</li>
+            <li>Simulation against formula comparison (without priority)</li>
+            <li>Customer-wise records</li>
+          </ul>
+        </section>
+        <section class="card">
+          <h2>How it is built</h2>
+          <ul>
+            <li>C# (.NET 11): every calculation and the simulation engine</li>
+            <li>ASP.NET Core: connects the screens to C#</li>
+            <li>HTML, CSS and JavaScript: the screens, no framework</li>
+            <li>Chart.js: graphs. The Gantt chart is drawn on a canvas</li>
+            <li>xUnit: automated tests</li>
+          </ul>
+        </section>
+      </div>
+    </section>
+  </div>
+  <!-- ===== VIEW 1: DES Simulator ===== -->
+  <div id="view-simulator" class="view">
+    <section class="card">
+      <h2>Simulation settings</h2>
+      <div class="grid">
+        <label>Doctors / servers (c)<input id="servers" type="number" min="1" max="20" value="2"></label>
+        <label>Patients<input id="patients" type="number" min="1" max="20000" value="500"></label>
+        <label>Random seed<input id="seed" type="number" min="0" value="42"></label>
+        <label>Scheduling
+          <select id="priority">
+            <option value="none">No priority (FCFS)</option>
+            <option value="nonpreemptive">Priority: non-preemptive</option>
+            <option value="preemptive">Priority: preemptive-resume</option>
+          </select>
+        </label>
+                <label class="pri" hidden>Priority min (a)<input id="pmin" type="number" min="1" max="5" value="1"></label>
+        <label class="pri" hidden>Priority max (b)<input id="pmax" type="number" min="1" max="5" value="3"></label>
+        <label class="pri" hidden>Priority LCG a<input id="pa" type="number" min="1" value="55"></label>
+        <label class="pri" hidden>Priority LCG c<input id="pc" type="number" min="0" value="9"></label>
+        <label class="pri" hidden>Priority LCG m<input id="pm" type="number" min="2" value="1994"></label>
+        <label class="pri" hidden>Priority seed Z0<input id="pseed" type="number" min="0" value="10112166"></label>
+        <p class="hint pri" hidden style="grid-column:1/-1">Priority P = a + floor((b &minus; a + 1) &middot; R), R = x/m, from its own LCG: x(i) = (a&middot;x(i&minus;1) + c) mod m. Priority 1 is the highest.</p>
+      </div>
+
+      <div class="grid two">
+        <fieldset>
+          <legend>Interarrival time distribution</legend>
+          <label>Type
+            <select id="a-kind">
+              <option value="exponential">Exponential (M)</option>
+              <option value="uniform">Uniform (G)</option>
+              <option value="deterministic">Deterministic (G)</option>
+            </select>
+          </label>
+          <label><span id="a-l1">Mean</span><input id="a-p1" type="number" step="any" value="0.625"></label>
+          <label id="a-p2-wrap" hidden><span id="a-l2">Max</span><input id="a-p2" type="number" step="any" value="1"></label>
+        </fieldset>
+        <fieldset>
+          <legend>Service time distribution</legend>
+          <label>Type
+            <select id="s-kind">
+              <option value="exponential">Exponential (M)</option>
+              <option value="uniform">Uniform (G)</option>
+              <option value="deterministic">Deterministic (G)</option>
+            </select>
+          </label>
+          <label><span id="s-l1">Mean</span><input id="s-p1" type="number" step="any" value="1"></label>
+          <label id="s-p2-wrap" hidden><span id="s-l2">Max</span><input id="s-p2" type="number" step="any" value="1"></label>
+        </fieldset>
+      </div>
+
+      <div class="row">
+        <button id="run">Run simulation</button>
+        <span id="model-label" class="badge" hidden></span>
+      </div>
+      <div id="error" class="error" hidden></div>
+    </section>
+
+    <div id="results" hidden>
+      <section class="card">
+        <h2>Performance measures</h2>
+        <div class="kpi" id="kpi"></div>
+        <!-- <p class="hint">
+          Service time (S) = required service. Waiting (WT) = TA &minus; S. Turnaround (TA) = End &minus; Arrival.
+          Response (RT) = first service start &minus; Arrival. Queue length and utilization are time-weighted.
+        </p> -->
+        <div id="priority-table"></div>
+      </section>
+
+      <section class="card">
+        <h2>Theory vs simulation</h2>
+        <div id="theory"></div>
+      </section>
+
+      <section class="card">
+        <h2>Gantt chart (one lane per doctor)</h2>
+        <div class="gantt-wrap"><canvas id="gantt"></canvas></div>
+        <div class="row">
+          <label class="inline">Window (time units)<input id="g-win" type="number" min="1" step="any" value="60"></label>
+          <label class="grow">Scroll<input id="g-pos" type="range" min="0" max="1000" value="0"></label>
+        </div>
+        <div id="legend" class="legend"></div>
+        <div id="g-tip" class="tip" hidden></div>
+      </section>
+
+      <section class="card">
+        <h2>Graphs over simulation time</h2>
+        <div id="charts-error" class="error" hidden>
+          Chart.js file nahi mili (js/lib/chart.umd.js). Download step dobara check karo.
+        </div>
+        <div class="charts">
+          <div class="chart-box"><canvas id="ch-wait"></canvas></div>
+          <div class="chart-box"><canvas id="ch-arr"></canvas></div>
+          <div class="chart-box"><canvas id="ch-ta"></canvas></div>
+          <div class="chart-box"><canvas id="ch-q"></canvas></div>
+        </div>
+      </section>
+
+      <!-- <section class="card">
+        <h2>Notes</h2>
+        <ul id="notes"></ul>
+      </section> -->
+    </div>
+  </div>
+
+  <!-- ===== VIEW 2: Analytical Calculator ===== -->
+  <div id="view-calculator" class="view" hidden>
+    <section class="card">
+      <h2>Analytical queueing calculator</h2>
+      <div class="grid">
+        <label>Model
+          <select id="c-model">
+            <option value="mm1">M/M/1</option>
+            <option value="mg1">M/G/1</option>
+            <option value="gg1">G/G/1</option>
+            <option value="mmc">M/M/c</option>
+            <option value="mgc">M/G/c</option>
+            <option value="ggc">G/G/c</option>
+          </select>
+        </label>
+       <label>Input as
+  <select id="c-mode">
+    <option value="time">Average times (E[A], E[S])</option>
+    <option value="rate">Rates (λ, µ)</option>
+  </select>
+</label>
+<label><span id="c-l-a">Mean interarrival time E[A]</span><input id="c-ea" type="number" step="any" min="0" value="10"></label>
+<label><span id="c-l-s">Mean service time E[S]</span><input id="c-es" type="number" step="any" min="0" value="8"></label>
+        <label id="c-va-wrap" hidden>Variance of interarrival times (&sigma;a&sup2;)<input id="c-va" type="number" step="any" min="0" value="100"></label>
+        <label id="c-vs-wrap" hidden>Variance of service times (&sigma;s&sup2;)<input id="c-vs" type="number" step="any" min="0" value="0.333333"></label>
+        <label id="c-servers-wrap" hidden>Servers (c)<input id="c-servers" type="number" min="1" max="20" value="2"></label>
+      </div>
+      <!-- <p class="hint">
+        &lambda; = 1/E[A], &mu; = 1/E[S] (PDF p.3). Use one time unit for everything.
+        Uniform(a, b): mean = (a+b)/2, variance = (b&minus;a)&sup2;/12 (PDF p.4). Exponential: variance = mean&sup2;.
+      </p> -->
+      <div class="row">
+        <button id="c-run">Calculate</button>
+        <!-- <span id="c-badge" class="badge" hidden></span> -->
+      </div>
+      <div id="c-error" class="error" hidden></div>
+    </section>
+
+    <section class="card" id="c-result" hidden>
+      <h2>Result</h2>
+      <div id="c-warn"></div>
+      <div id="c-table"></div>
+            <h3 class="sec-title">Working</h3>
+      <ol id="c-working" class="work"></ol>
+      <!-- <p class="hint">Numbers are rounded to 6 decimals. Formulas: course PDF pp.3&ndash;6.</p> -->
+      <!-- <p class="hint" id="c-source"></p>
+      <ul id="c-notes"></ul> -->
+    </section>
+  </div>
+
+  <!-- ===== VIEW 3: Patient Records ===== -->
+  <div id="view-records" class="view" hidden>
+    <section class="card">
+      <h2>Patient records (last simulation run)</h2>
+      <p id="rec-empty" class="hint">Pehle DES Simulator tab mein ek simulation run karo.</p>
+      <div id="rec-body" hidden>
+        <div class="row">
+          <span id="rec-info" class="hint"></span>
+          <button id="rec-prev" class="sec">Previous</button>
+          <button id="rec-next" class="sec">Next</button>
+        </div>
+        <div class="scroll"><table id="rec-table"></table></div>
+      </div>
+    </section>
+  </div>
+    <!-- ===== VIEW 4: Random Tools ===== -->
+  <div id="view-random" class="view" hidden>
+    <section class="card">
+      <h2>LCG demonstration &amp; random variate generation</h2>
+      <p class="hint">x<sub>i</sub> = (a·x<sub>i−1</sub> + b) mod m (PDF pp.7–8), R<sub>i</sub> = x<sub>i</sub> / m. Optional: turn each R into a variate.</p>
+      <div class="grid">
+        <label>Seed x0<input id="r-seed" type="number" value="73"></label>
+        <label>Multiplier a<input id="r-a" type="number" value="5"></label>
+        <label>Increment b<input id="r-b" type="number" value="2"></label>
+        <label>Modulus m<input id="r-m" type="number" value="123"></label>
+        <label>How many numbers<input id="r-count" type="number" min="1" max="5000" value="4"></label>
+        <label>Transform
+          <select id="r-kind">
+            <option value="none">None (only R = x/m)</option>
+            <option value="uniform">Uniform: X = a + (b − a)R</option>
+            <option value="exponential">Exponential: T = −mean·ln R</option>
+            <option value="empirical">Empirical inverse transform</option>
+          </select>
+        </label>
+        <label id="r-p1w" hidden><span id="r-l1">Mean</span><input id="r-p1" type="number" step="any" value="15"></label>
+        <label id="r-p2w" hidden><span>Max (b)</span><input id="r-p2" type="number" step="any" value="15"></label>
+        <label id="r-lbw" hidden>Lower bound x0 (extension)<input id="r-lb" type="number" step="any" value="0"></label>
+      </div>
+      <label id="r-obsw" hidden>Observations (spaces or commas)<textarea id="r-obs">0.80 1.24 1.45 1.83 2.76</textarea></label>
+      <div class="row">
+        <button id="r-run">Generate</button>
+        <button id="r-pdf" class="sec">Load PDF example (m=123)</button>
+        <button id="r-def" class="sec">Load default parameters</button>
+      </div>
+      <div id="r-error" class="error" hidden></div>
+    </section>
+
+    <section class="card" id="r-result" hidden>
+      <h2>Generated numbers</h2>
+      <div class="kpi" id="r-stats"></div>
+      <p class="hint" id="r-formula"></p>
+      <ul id="r-notes"></ul>
+      <div class="scroll tall"><table id="r-table"></table></div>
+    </section>
+
+    <section class="card">
+      <h2>Single variate calculator</h2>
+      <p class="hint">Apni R daalo aur formula ke steps dekho.</p>
+      <div class="grid">
+        <label>Distribution
+          <select id="v-kind">
+            <option value="uniform">Uniform</option>
+            <option value="exponential">Exponential</option>
+            <option value="empirical">Empirical</option>
+          </select>
+        </label>
+        <label id="v-p1w"><span id="v-l1">Min (a)</span><input id="v-p1" type="number" step="any" value="10"></label>
+        <label id="v-p2w"><span>Max (b)</span><input id="v-p2" type="number" step="any" value="15"></label>
+        <label id="v-lbw" hidden>Lower bound x0 (extension)<input id="v-lb" type="number" step="any" value="0.8"></label>
+        <label>R (0 to 1)<input id="v-r" type="number" step="any" min="0" max="1" value="0.6733"></label>
+      </div>
+      <label id="v-obsw" hidden>Observations<textarea id="v-obs">0.80 1.24 1.45 1.83 2.76</textarea></label>
+      <div class="row">
+        <button id="v-run">Compute</button>
+        <button class="sec" id="v-ex1">PDF uniform example</button>
+        <button class="sec" id="v-ex2">PDF empirical example</button>
+        <button class="sec" id="v-ex3">Exponential, mean 15</button>
+      </div>
+      <div id="v-error" class="error" hidden></div>
+      <div id="v-out" class="hint"></div>
+    </section>
+  </div>
+
+  <!-- ===== VIEW 5: Formula Reference ===== -->
+  <div id="view-formulas" class="view" hidden>
+    <section class="card">
+      <h2>Formula reference (course PDF)</h2>
+      <p class="hint">Page numbers refer to the page numbers printed in "Modeling_and_Simulation_Complete_Formula_Cheat_Sheet.pdf".</p>
+      <div class="row">
+        <label class="grow">Search<input id="f-search" type="text" placeholder="e.g. Marchal, LCG, P0, priority"></label>
+      </div>
+      <div id="f-body"></div>
+    </section>
+  </div>
+</main>
+
+<script src="js/lib/chart.umd.js"></script>
+<script src="js/gantt.js"></script>
+<script src="js/charts.js"></script>
+<script src="js/records.js"></script>
+<script src="js/calculator.js"></script>
+<script src="js/nav.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
